@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Game of 24 — Make 24 using four playing cards and basic arithmetic. Classic math puzzle game by AZ." />
+  <meta name="theme-color" content="#0d1b2a" />
+  <title>Game of 24 by AZ</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Game of 24 by AZ" />
+  <meta property="og:description" content="The classic 24 card puzzle. Can you make 24 from four cards?" />
+  <meta property="og:type" content="website" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/css/styles.css" />
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🃏</text></svg>" />
+</head>
+
+<body>
+  <!-- Confetti container -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header class="app-header">
+      <div class="header-ornament">
+        <span></span>
+        ♠ ♥ ♦ ♣
+        <span></span>
+      </div>
+      <h1 class="app-title">
+        Game of <span class="highlight">24</span>
+      </h1>
+      <p class="app-subtitle">by AZ &nbsp;·&nbsp; The Classic Card Puzzle</p>
+      <div class="gold-divider"></div>
+    </header>
+
+    <!-- ── Stats Bar ───────────────────────────────────────── -->
+    <div class="stats-bar" role="status" aria-label="Game statistics">
+      <div class="stat-item">
+        <span>Hands dealt:</span>
+        <strong id="stat-count">0</strong>
+      </div>
+      <div class="stat-item">
+        <span>Solved:</span>
+        <strong id="stat-solved">0</strong>
+      </div>
+    </div>
+
+    <!-- ── Felt Table ──────────────────────────────────────── -->
+    <main class="felt-table" aria-label="Game board">
+
+      <!-- Card grid: 2×2 -->
+      <div class="card-grid" id="card-grid" aria-label="Playing cards">
+        <div class="card-slot" aria-label="Card 1">
+          <div class="card-inner">
+            <div class="card-back"></div>
+            <div class="card-face"></div>
+          </div>
+        </div>
+        <div class="card-slot" aria-label="Card 2">
+          <div class="card-inner">
+            <div class="card-back"></div>
+            <div class="card-face"></div>
+          </div>
+        </div>
+        <div class="card-slot" aria-label="Card 3">
+          <div class="card-inner">
+            <div class="card-back"></div>
+            <div class="card-face"></div>
+          </div>
+        </div>
+        <div class="card-slot" aria-label="Card 4">
+          <div class="card-inner">
+            <div class="card-back"></div>
+            <div class="card-face"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="button-area">
+        <div class="btn-row" id="btn-row-primary">
+          <button class="btn btn--solved"  id="btn-solved"      type="button">
+            ✓ &nbsp;Solved
+          </button>
+          <button class="btn btn--answer"  id="btn-show-answer" type="button">
+            💡 &nbsp;Show Answer
+          </button>
+        </div>
+        <button class="btn btn--new" id="btn-new-cards" type="button" style="display:none">
+          🃏 &nbsp;New Cards
+        </button>
+      </div>
+
+      <!-- Feedback message -->
+      <div class="feedback feedback--info" id="feedback" role="status" aria-live="polite">
+        <span id="feedback-text">Loading…</span>
+      </div>
+
+    </main>
+
+    <!-- ── Rules / Help ────────────────────────────────────── -->
+    <section class="help-section" aria-label="How to play">
+      <h2 class="help-title">How to Play</h2>
+      <div class="help-grid">
+        <div class="help-item">
+          <span class="icon">♠</span>
+          <span>Use all 4 card values exactly once.</span>
+        </div>
+        <div class="help-item">
+          <span class="icon">♥</span>
+          <span>Combine them with +, −, ×, ÷ and brackets.</span>
+        </div>
+        <div class="help-item">
+          <span class="icon">♦</span>
+          <span>Ace = 1 · J = 11 · Q = 12 · K = 13</span>
+        </div>
+        <div class="help-item">
+          <span class="icon">♣</span>
+          <span>Make the result equal exactly <strong>24</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer class="app-footer">
+      Game of 24 &nbsp;·&nbsp; Built by AZ
+    </footer>
+
+  </div><!-- /.app-wrapper -->
+
+  <!-- Scripts: load order matters -->
+  <script src="src/js/solver.js"></script>
+  <script src="src/js/deck.js"></script>
+  <script src="src/js/game.js"></script>
+</body>
+</html>

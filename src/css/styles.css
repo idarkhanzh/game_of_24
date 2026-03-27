@@ -1,0 +1,526 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Game of 24 by AZ — Main Stylesheet
+   Aesthetic direction: Refined casino / luxury card game
+   Palette: Deep midnight navy + warm ivory + gold accents
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap');
+
+/* ─── Custom Properties ─────────────────────────────────────────── */
+:root {
+  --bg-deep:       #0d1b2a;
+  --bg-mid:        #132438;
+  --bg-felt:       #0e4d2f;
+  --felt-grain:    rgba(0,0,0,0.08);
+  --gold:          #c9a84c;
+  --gold-light:    #e8c97a;
+  --gold-dark:     #9a7a2e;
+  --ivory:         #f5f0e8;
+  --ivory-dim:     #d4cebf;
+  --red-card:      #C0392B;
+  --black-card:    #1a1a2e;
+  --white:         #ffffff;
+
+  --success:       #43aa8b;
+  --answer-bg:     #1a3a5c;
+  --answer-border: #3a7abf;
+
+  --radius-card:   14px;
+  --radius-btn:    10px;
+  --shadow-card:   0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-btn:    0 4px 16px rgba(0,0,0,0.3);
+
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'Lato', sans-serif;
+  --font-mono:     'DM Mono', 'Courier New', monospace;
+
+  --transition:    0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-deep);
+  color: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+
+  /* Subtle noise texture overlay */
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(201,168,76,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(13,75,47,0.12) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ─── Layout Wrapper ────────────────────────────────────────────── */
+.app-wrapper {
+  width: 100%;
+  max-width: 680px;
+  padding: 0 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ─── Header ────────────────────────────────────────────────────── */
+.app-header {
+  width: 100%;
+  text-align: center;
+  padding: 36px 0 28px;
+  position: relative;
+}
+
+.header-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.25em;
+  opacity: 0.7;
+}
+
+.header-ornament span {
+  height: 1px;
+  width: 50px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.header-ornament span:last-child {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  color: var(--ivory);
+  text-shadow: 0 2px 20px rgba(201,168,76,0.25);
+}
+
+.app-title .highlight {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.app-subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin-top: 8px;
+}
+
+.gold-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 20px auto 0;
+}
+
+/* ─── Stats Bar ─────────────────────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 40px;
+  padding: 8px 24px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--ivory-dim);
+  letter-spacing: 0.04em;
+}
+
+.stat-item strong {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+/* ─── Felt Table ────────────────────────────────────────────────── */
+.felt-table {
+  width: 100%;
+  background-color: var(--bg-felt);
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px,
+      transparent 1px, transparent 8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px,
+      transparent 1px, transparent 8px
+    );
+  border-radius: 20px;
+  border: 2px solid rgba(201,168,76,0.2);
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,0.3),
+    0 12px 48px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(201,168,76,0.08);
+  padding: 32px 28px 28px;
+  position: relative;
+}
+
+.felt-table::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+
+/* ─── Card Grid ─────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+/* ─── Card Slot & Flip ──────────────────────────────────────────── */
+.card-slot {
+  perspective: 800px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(-20px) scale(0.92);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  padding-bottom: 140%; /* 100:140 aspect ratio */
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-back,
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.card-back {
+  /* Front of stack = the back of the card */
+}
+
+.card-face {
+  transform: rotateY(180deg);
+  background: #fff;
+}
+
+.card-face-svg,
+.card-back-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: var(--radius-card);
+}
+
+/* Card hover lift */
+.card-slot:hover .card-inner {
+  transform: rotateY(180deg) translateY(-4px);
+  transition: transform 0.25s ease;
+}
+
+/* ─── Button Area ───────────────────────────────────────────────── */
+.button-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────── */
+.btn {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-btn);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background var(--transition);
+  border-radius: inherit;
+}
+
+.btn:hover:not(:disabled)::after {
+  background: rgba(255,255,255,0.08);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Solved — success green */
+.btn--solved {
+  background: linear-gradient(135deg, #43aa8b, #2d8a6e);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.btn--solved:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4dc49d, #37a07e);
+  box-shadow: 0 6px 20px rgba(67,170,139,0.35);
+}
+
+/* Show Answer — subtle indigo */
+.btn--answer {
+  background: linear-gradient(135deg, #2c4a7a, #1e3557);
+  color: #a8c4e8;
+  border: 1px solid rgba(168,196,232,0.2);
+}
+
+.btn--answer:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3a5f9a, #2a4570);
+  color: var(--white);
+  box-shadow: 0 6px 20px rgba(44,74,122,0.4);
+}
+
+/* New Cards — gold */
+.btn--new {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #1a1200;
+  width: 100%;
+  font-size: 0.95rem;
+  padding: 16px 24px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.btn--new:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+  transform: translateY(-1px);
+}
+
+/* ─── Feedback Box ──────────────────────────────────────────────── */
+.feedback {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: var(--radius-btn);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  border-left: 3px solid transparent;
+}
+
+.feedback--info {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(201,168,76,0.4);
+  color: var(--ivory-dim);
+}
+
+.feedback--success {
+  background: rgba(67,170,139,0.12);
+  border-color: var(--success);
+  color: #7dd4b8;
+}
+
+.feedback--answer {
+  background: rgba(26,58,92,0.5);
+  border-color: var(--answer-border);
+  color: #a8c4e8;
+}
+
+.feedback code {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--gold-light);
+  font-weight: 500;
+  background: rgba(255,255,255,0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ─── Help Section ──────────────────────────────────────────────── */
+.help-section {
+  width: 100%;
+  margin-top: 32px;
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 14px;
+}
+
+.help-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin-bottom: 12px;
+  letter-spacing: 0.04em;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+}
+
+.help-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ivory-dim);
+  line-height: 1.5;
+}
+
+.help-item .icon {
+  font-size: 0.75rem;
+  color: var(--gold);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ─── Footer ────────────────────────────────────────────────────── */
+.app-footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.73rem;
+  color: rgba(212,206,191,0.35);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-footer a {
+  color: rgba(201,168,76,0.5);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  color: var(--gold);
+}
+
+/* ─── Confetti ──────────────────────────────────────────────────── */
+#confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.confetti-dot {
+  position: absolute;
+  animation: confettiBurst 0.9s ease-out forwards;
+}
+
+@keyframes confettiBurst {
+  0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(360deg); opacity: 0; }
+}
+
+/* ─── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .app-wrapper {
+    padding: 0 14px 28px;
+  }
+
+  .felt-table {
+    padding: 20px 16px 20px;
+    border-radius: 14px;
+  }
+
+  .card-grid {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stats-bar {
+    gap: 16px;
+    padding: 7px 16px;
+  }
+
+  .btn-row {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 12px 14px;
+    font-size: 0.8rem;
+  }
+
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-title {
+    font-size: 1.9rem;
+  }
+  .btn-row {
+    flex-direction: column;
+  }
+}
